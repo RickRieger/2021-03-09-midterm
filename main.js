@@ -34,7 +34,7 @@ function ageToAbilities(age){
 
 function oddIndices(nums){
     let oddIndex= []
-    for (i=0;i<nums.length;i++){
+    for (let i = 0; i < nums.length; i++){
         if(i%2 !== 0){
             oddIndex.push(nums[i])
         }
@@ -67,7 +67,7 @@ function averageStringLength(arrayOfStrings){
     let totalCharCount = 0
     let averageCharCount = 0
     
-    for (i=0;i<arrayOfStrings.length;i++){
+    for (let i = 0; i < arrayOfStrings.length; i++){
         strCount ++ 
         grandNewStr += arrayOfStrings[i]
         
@@ -90,7 +90,7 @@ b
 
 
 function firstPunctuationIndex(str){
-    for (i=0;i<str.length;i++){
+    for (let i = 0; i < str.length; i++){
         if (str[i] === '.'|| 
         str[i] === '!'    || 
         str[i] === '?'
@@ -157,7 +157,7 @@ function ordinalSuffix(n){
 //     let place = 0
 //     let string = ''
     
-//     for (i=0;i<sortedListOfScores.length;i++){
+//     for (let i = 0; i < sortedListOfScores.length; i++){
 //         if (newScore > sortedListOfScores[0]){
             
 //             place = 1
