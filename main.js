@@ -8,20 +8,22 @@
 
 
 
+// Check from youngest up: each branch only runs if the ones before it didn't,
+// so "under 18" here already means "16 or more but under 18".
 function ageToAbilities(age){
-    if(age<16){
-        return "You can't drive."  
+    if(typeof age !== 'number' || Number.isNaN(age) || age < 0){
+        return 'Please provide a valid age.'
     }
-    else if(age === 16 || age === 17){
+    if(age < 16){
+        return "You can't drive."
+    }
+    if(age < 18){
         return 'You can drive but not vote.'
     }
-    else if(age >= 18 && age <= 24){
+    if(age < 25){
         return 'You can vote but not rent a car.'
     }
-    else if(age > 24){
-        return 'You can do pretty much anything.'
-    }
-    return "Please provide a valid integer!"
+    return 'You can do pretty much anything.'
 }
 
 

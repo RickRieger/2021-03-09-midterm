@@ -1,6 +1,6 @@
 // Extra tests added during the 2026 cleanup (not part of the original exam).
 // main.test.js is the instructor's and is unchanged.
-const { getPlace } = require('./main.js');
+const { getPlace, ageToAbilities } = require('./main.js');
 
 describe('getPlace (extra cases)', () => {
   it('does not change the high-scores array it is given', () => {
@@ -27,5 +27,18 @@ describe('getPlace (extra cases)', () => {
 
   it('works with an empty list', () => {
     expect(getPlace([], 5)).toBe('1st place');
+  });
+});
+
+describe('ageToAbilities (extra cases)', () => {
+  it('handles ages between whole numbers', () => {
+    expect(ageToAbilities(17.5)).toBe('You can drive but not vote.');
+    expect(ageToAbilities(24.5)).toBe('You can vote but not rent a car.');
+  });
+
+  it('asks for a valid age instead of guessing', () => {
+    expect(ageToAbilities('abc')).toBe('Please provide a valid age.');
+    expect(ageToAbilities(NaN)).toBe('Please provide a valid age.');
+    expect(ageToAbilities(-3)).toBe('Please provide a valid age.');
   });
 });
