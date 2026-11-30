@@ -104,60 +104,37 @@ function firstPunctuationIndex(str){
 
 //==========getPlace==========
 
+// The new score's place is 1 + how many scores beat it.
+// Counting (instead of pushing and sorting) leaves the caller's array untouched.
 function getPlace(sortedListOfScores, newScore){
-    let place = 0
-    let string = ''
-    sortedListOfScores.push(newScore)
-    sortedListOfScores.sort(function(a, b){return b-a});
-    place = sortedListOfScores.indexOf(newScore)+1
-    if (place === 1 || 
-      place === 21 ||
-      place === 31 || 
-      place === 41 ||
-      place === 51 || 
-      place === 61 ||
-      place === 71 || 
-      place === 81 ||
-      place === 91 ||
-      place === 101 
-      ){
-          string = 'st'
-      }
-      
-      else if(place === 2 || 
-          place === 22 ||
-          place === 32 || 
-          place === 42 ||
-          place === 52 || 
-          place === 62 ||
-          place === 72 || 
-          place === 82 ||
-          place === 92 ||
-          place === 102 
-          ){
-              string = 'nd'
-          }
-          
-          else if(place === 3 || 
-              place === 23 ||
-              place === 33 || 
-              place === 43 ||
-              place === 53 || 
-              place === 63 ||
-              place === 73 || 
-              place === 83 ||
-              place === 93 ||
-              place === 103 
-              ){
-                  string = 'rd'
-              }
-              
-              else{
-                  string = 'th'
-  }
-              
-  return `${place}${string} place`   
-  }
+    let place = 1
+    for (const score of sortedListOfScores){
+        if (score > newScore){
+            place++
+        }
+    }
+    return `${place}${ordinalSuffix(place)} place`
+}
+
+// 1st, 2nd, 3rd, 4th... but 11th, 12th, 13th (and 111th, 112th...) are exceptions,
+// so check the last two digits first, then the last digit.
+function ordinalSuffix(n){
+    const lastTwo = n % 100
+    if (lastTwo >= 11 && lastTwo <= 13){
+        return 'th'
+    }
+    const last = n % 10
+    if (last === 1){
+        return 'st'
+    }
+    if (last === 2){
+        return 'nd'
+    }
+    if (last === 3){
+        return 'rd'
+    }
+    return 'th'
+}
 
 
 
